@@ -148,7 +148,7 @@ class SpectrumPro:
         gain = round(self.analyzer.gain_bias)
         if gain != self.title_gain:
             self.title_gain = gain
-            self.title_surf = self.small.render(f"SPECTRUM ANALYZER - GAIN {gain:+d} DB", True, ORANGE)
+            self.title_surf = self.font.render(f"GAIN {gain:+d} DB", True, ORANGE)  # the scale numbers' size
         return self.title_surf
 
     def _physics(self, level, dt):
@@ -193,7 +193,8 @@ class SpectrumPro:
         canvas.blit(self.grid, (0, 0))
         if self.script is not None:
             canvas.blit(self.script, (144, 48))
-            canvas.blit(self._title(), (340, 72))
+            t = self._title()
+            canvas.blit(t, (self.RIGHT - t.get_width(), 70))
         else:
             t = self._title()
             canvas.blit(t, ((W - t.get_width()) // 2, 70))
