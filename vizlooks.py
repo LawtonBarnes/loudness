@@ -103,6 +103,7 @@ class SpectrumPro:
         self.seg_h = max(2, int(round(self.seg_pitch * self.SEG_FILL)))
         self.font = pygame.font.Font(str(font_path), 18)
         self.small = pygame.font.Font(str(font_path), 15)
+        self.title_font = pygame.font.Font(str(font_path), 27)
         self.grid = self._build_grid(analyzer)
         self.title_gain = None
         self.title_surf = None
@@ -148,7 +149,7 @@ class SpectrumPro:
         gain = round(self.analyzer.gain_bias)
         if gain != self.title_gain:
             self.title_gain = gain
-            self.title_surf = self.font.render(f"GAIN {gain:+d} DB", True, ORANGE)  # the scale numbers' size
+            self.title_surf = self.title_font.render(f"GAIN {gain:+d} DB", True, ORANGE)
         return self.title_surf
 
     def _physics(self, level, dt):
@@ -194,7 +195,8 @@ class SpectrumPro:
         if self.script is not None:
             canvas.blit(self.script, (144, 48))
             t = self._title()
-            canvas.blit(t, (self.RIGHT - t.get_width(), 70))
+            logo = self.script.get_bounding_rect().move(144, 48)
+            canvas.blit(t, t.get_rect(center=((logo.right + self.RIGHT) // 2, logo.centery + 4)))
         else:
             t = self._title()
             canvas.blit(t, ((W - t.get_width()) // 2, 70))
